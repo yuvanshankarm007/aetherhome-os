@@ -132,4 +132,5 @@ npm run preview
 
 ## 📜 License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+Copyright (C) 2026 Yuvan and AetherHome Contributors. All rights reserved.

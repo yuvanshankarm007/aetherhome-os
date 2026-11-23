@@ -360,7 +360,7 @@ export function App() {
             <span className="text-cyan-400 font-mono">Firebase AI Logic + Gemini Nano</span>
           </div>
           <div className="flex items-center gap-4 text-slate-500">
-            <span>Apache-2.0 License</span>
+            <span>GNU GPLv3 License</span>
             <span>•</span>
             <span>App Check Verified</span>
             <span>•</span>

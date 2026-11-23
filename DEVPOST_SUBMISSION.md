@@ -1,7 +1,7 @@
 # Devpost Submission Text — AetherHome OS
 **Hackathon:** Google Firebase #BuildHybridAI Hackathon  
 **Platforms:** Web (Chrome) & Android  
-**Repositories:** Public GitHub repository (Apache-2.0 License)  
+**Repositories:** Public GitHub repository (GNU General Public License v3.0 / GPL-3.0)  
 
 ---
 
