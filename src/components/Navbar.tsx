@@ -9,6 +9,7 @@ interface NavbarProps {
   activeTab: string;
   onSelectTab: (tab: string) => void;
   nanoReady: boolean;
+  onOpenProtocolModal: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -18,6 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   onSelectTab,
   nanoReady,
+  onOpenProtocolModal,
 }) => {
   return (
     <header className="sticky top-0 z-50 bg-[#0d1322]/90 backdrop-blur-md border-b border-slate-800 text-slate-100">
@@ -69,7 +71,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Live Telemetry & Hybrid Mode Pill */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            {/* Protocol Stack Architecture Button */}
+            <button
+              onClick={onOpenProtocolModal}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/10 via-blue-500/10 to-purple-500/10 border border-slate-700 hover:border-cyan-500/50 text-slate-200 transition-all shadow-sm"
+              title="Inspect the 2026 Agent Protocol Stack: MCP ⟷ A2A ⟷ AG-UI"
+            >
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="hidden sm:inline">Stack:</span>
+              <span className="text-orange-400 font-mono">MCP</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-blue-400 font-mono">A2A</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-purple-400 font-mono">AG-UI</span>
+            </button>
             {/* Solar & Battery Pill */}
             <div className="hidden lg:flex items-center space-x-3 px-3 py-1.5 bg-slate-900/80 rounded-xl border border-slate-800 text-xs">
               <span className="flex items-center gap-1 text-amber-400 font-medium">

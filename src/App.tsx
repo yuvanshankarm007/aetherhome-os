@@ -4,6 +4,7 @@ import { EnergyTab } from './components/EnergyTab';
 import { GardenTab } from './components/GardenTab';
 import { A2AAgentFeed } from './components/A2AAgentFeed';
 import { SafetyTab } from './components/SafetyTab';
+import { ProtocolStackModal } from './components/ProtocolStackModal';
 import {
   INITIAL_DEVICES,
   INITIAL_GARDEN_ZONES,
@@ -22,6 +23,7 @@ import type { SmartPlugDevice, GardenZone, HouseholdGridMetrics, SafetyAlert } f
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [isOfflineMode, setIsOfflineMode] = useState<boolean>(false);
+  const [isProtocolModalOpen, setIsProtocolModalOpen] = useState<boolean>(false);
   const [devices, setDevices] = useState<SmartPlugDevice[]>(INITIAL_DEVICES);
   const [gardenZones, setGardenZones] = useState<GardenZone[]>(INITIAL_GARDEN_ZONES);
   const [gridMetrics, setGridMetrics] = useState<HouseholdGridMetrics>(INITIAL_GRID_METRICS);
@@ -303,6 +305,13 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         nanoReady={nanoAvailable}
+        onOpenProtocolModal={() => setIsProtocolModalOpen(true)}
+      />
+
+      {/* Protocol Architecture Modal */}
+      <ProtocolStackModal
+        isOpen={isProtocolModalOpen}
+        onClose={() => setIsProtocolModalOpen(false)}
       />
 
       {/* Main Content Area */}
