@@ -21,9 +21,26 @@ import type { HybridInferenceResult } from './services/firebaseHybridAI';
 import type { SmartPlugDevice, GardenZone, HouseholdGridMetrics, SafetyAlert } from './types/iot';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<string>('overview');
+  const getInitialHash = () => typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+  const initialHash = getInitialHash();
+  const [activeTab, setActiveTab] = useState<string>(
+    ['garden', 'agents', 'safety'].includes(initialHash) ? initialHash : 'overview'
+  );
   const [isOfflineMode, setIsOfflineMode] = useState<boolean>(false);
-  const [isProtocolModalOpen, setIsProtocolModalOpen] = useState<boolean>(false);
+  const [isProtocolModalOpen, setIsProtocolModalOpen] = useState<boolean>(initialHash === 'protocol-stack');
+
+  useEffect(() => {
+    const handleHash = () => {
+      const h = window.location.hash.replace('#', '');
+      if (h === 'protocol-stack') {
+        setIsProtocolModalOpen(true);
+      } else if (['overview', 'garden', 'agents', 'safety'].includes(h)) {
+        setActiveTab(h);
+      }
+    };
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
   const [devices, setDevices] = useState<SmartPlugDevice[]>(INITIAL_DEVICES);
   const [gardenZones, setGardenZones] = useState<GardenZone[]>(INITIAL_GARDEN_ZONES);
   const [gridMetrics, setGridMetrics] = useState<HouseholdGridMetrics>(INITIAL_GRID_METRICS);
