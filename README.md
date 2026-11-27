@@ -109,7 +109,7 @@ export const hybridModel = getGenerativeModel(ai, {
 
 ```bash
 # Clone the repository
-git clone https://github.com/yuvan/aetherhome-os.git
+git clone https://github.com/yuvanshankarm007/aetherhome-os.git
 cd aetherhome-os
 
 # Install dependencies
